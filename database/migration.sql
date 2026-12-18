@@ -266,6 +266,35 @@ CREATE TABLE IF NOT EXISTS `payments` (
   CONSTRAINT `fk_payments_sale` FOREIGN KEY (`sale_id`) REFERENCES `sales` (`id`) ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+-- ============================================================
+-- 15. purchase_returns
+-- ============================================================
+CREATE TABLE IF NOT EXISTS `purchase_returns` (
+  `id`                INT UNSIGNED  NOT NULL AUTO_INCREMENT,
+  `return_number`     VARCHAR(30)   NOT NULL,
+  `purchase_id`       INT UNSIGNED  NULL,
+  `supplier_id`       INT UNSIGNED  NOT NULL,
+  `product_id`        INT UNSIGNED  NOT NULL,
+  `unit_id`           INT UNSIGNED  NOT NULL,
+  `user_id`           INT UNSIGNED  NOT NULL,
+  `quantity`          DECIMAL(10,2) NOT NULL,
+  `conversion_factor` DECIMAL(10,4) NOT NULL DEFAULT 1.0000,
+  `refund_amount`     DECIMAL(15,2) NOT NULL DEFAULT 0.00,
+  `reason`            VARCHAR(255)  NOT NULL,
+  `return_date`       DATE          NOT NULL,
+  `status`            ENUM('completed','canceled') NOT NULL DEFAULT 'completed',
+  `created_at`        DATETIME      NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `uq_purchase_returns_number` (`return_number`),
+  KEY `idx_pr_supplier` (`supplier_id`),
+  KEY `idx_pr_product` (`product_id`),
+  CONSTRAINT `fk_pr_purchase` FOREIGN KEY (`purchase_id`) REFERENCES `purchases` (`id`) ON DELETE SET NULL ON UPDATE CASCADE,
+  CONSTRAINT `fk_pr_supplier` FOREIGN KEY (`supplier_id`) REFERENCES `suppliers` (`id`) ON UPDATE CASCADE,
+  CONSTRAINT `fk_pr_product`  FOREIGN KEY (`product_id`)  REFERENCES `products` (`id`) ON UPDATE CASCADE,
+  CONSTRAINT `fk_pr_unit`     FOREIGN KEY (`unit_id`)     REFERENCES `units` (`id`) ON UPDATE CASCADE,
+  CONSTRAINT `fk_pr_user`     FOREIGN KEY (`user_id`)     REFERENCES `users` (`id`) ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
 SET FOREIGN_KEY_CHECKS = 1;
 
 -- ============================================================

@@ -12,7 +12,7 @@ export default function Topbar() {
   });
 
   return (
-    <header className="h-14 bg-white border-b border-[#E5DCC8] px-6 flex items-center justify-between shrink-0">
+    <header className="h-14 bg-white border-b border-[#E5DCC8] px-6 flex items-center justify-between shrink-0 print:hidden">
       <div className="flex items-center gap-3">
         <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
           <Store className="h-3.5 w-3.5" />

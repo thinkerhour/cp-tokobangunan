@@ -22,6 +22,7 @@ app.use('/api/categories', require('./routes/categories'));
 app.use('/api/units', require('./routes/units'));
 app.use('/api/suppliers', require('./routes/suppliers'));
 app.use('/api/purchases', require('./routes/purchases'));
+app.use('/api/purchase-returns', require('./routes/purchaseReturns'));
 app.use('/api/customers', require('./routes/customers'));
 app.use('/api/sales', require('./routes/sales'));
 app.use('/api/payments', require('./routes/payments'));

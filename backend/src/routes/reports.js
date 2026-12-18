@@ -1,12 +1,29 @@
 const router = require('express').Router();
-const { getDailySales, getMonthlySales, getProfitMargin, getStockHistory } = require('../controllers/reportController');
+const {
+  getSalesRecap,
+  getDailySales,
+  getMonthlySales,
+  getOwnerSummary,
+  getProfitMargin,
+  getStockHistory,
+  exportExcel,
+  exportPdf,
+} = require('../controllers/reportController');
 const { verifyToken } = require('../middlewares/auth');
 const { roleGuard } = require('../middlewares/checkRole');
 
-router.use(verifyToken, roleGuard(['owner']));
-router.get('/daily', getDailySales);
-router.get('/monthly', getMonthlySales);
-router.get('/profit-margin', getProfitMargin);
-router.get('/stock-history', getStockHistory);
+router.use(verifyToken);
+
+// Accessible by Owner & Karyawan (FR-24 / FR-25: Rekap & Jurnal Harian tanpa margin/laba)
+router.get('/recap', getSalesRecap);
+
+// Owner Only (FR-26, FR-27, FR-28: Laporan Stok, Pembelian, Penjualan, Profit/Margin & Ekspor)
+router.get('/daily', roleGuard(['owner']), getDailySales);
+router.get('/monthly', roleGuard(['owner']), getMonthlySales);
+router.get('/owner-summary', roleGuard(['owner']), getOwnerSummary);
+router.get('/profit-margin', roleGuard(['owner']), getProfitMargin);
+router.get('/stock-history', roleGuard(['owner']), getStockHistory);
+router.get('/export/excel', roleGuard(['owner']), exportExcel);
+router.get('/export/pdf', roleGuard(['owner']), exportPdf);
 
 module.exports = router;

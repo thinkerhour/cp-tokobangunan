@@ -8,6 +8,7 @@ import {
   AlertTriangle,
   PackageX,
   PackagePlus,
+  ShoppingCart,
   Search,
   Pencil,
   Truck,
@@ -110,7 +111,14 @@ export default function Dashboard() {
             Pantau ketersediaan material bangunan dan peringatan batas minimum secara langsung.
           </p>
         </div>
-        <div className="flex items-center gap-2.5">
+        <div className="flex flex-wrap items-center gap-2.5">
+          <Link
+            to="/pos"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-sm font-semibold transition-colors shadow-sm"
+          >
+            <ShoppingCart className="h-4 w-4" />
+            Buka Kasir (POS)
+          </Link>
           <Link
             to="/products"
             className="px-4 py-2 rounded-xl border border-[#D8CEB8] bg-white hover:bg-[#FAF6EC] text-sm font-semibold text-[#4A2B11] transition-colors"
@@ -170,16 +178,16 @@ export default function Dashboard() {
 
         <div className="bg-white rounded-2xl border border-[#E5DCC8] p-5 shadow-xs">
           <div className="flex items-center justify-between mb-3">
-            <span className="text-xs font-bold uppercase tracking-wider text-teal-700">Pembelian Bulan Ini</span>
+            <span className="text-xs font-bold uppercase tracking-wider text-teal-700">Penjualan Hari Ini</span>
             <div className="p-2 rounded-xl bg-teal-50 text-teal-700">
-              <Truck className="h-4 w-4" />
+              <ShoppingCart className="h-4 w-4" />
             </div>
           </div>
           <p className="text-2xl font-extrabold text-[#2C1A0B]">
-            {formatRp(summary?.monthlyPurchasesTotal)}
+            {formatRp(summary?.todaySalesTotal)}
           </p>
           <p className="text-xs text-[#6B5744] mt-1">
-            {summary?.monthlyPurchasesCount ?? 0} faktur dari {summary?.totalSuppliers ?? 0} pemasok aktif
+            {summary?.todaySalesCount ?? 0} transaksi hari ini &bull; Pembelian bln ini: {formatRp(summary?.monthlyPurchasesTotal)}
           </p>
         </div>
       </div>

@@ -25,6 +25,14 @@ const getSummary = async (req, res) => {
       WHERE YEAR(purchase_date) = YEAR(CURDATE()) AND MONTH(purchase_date) = MONTH(CURDATE())
     `);
 
+    const [[todaySalesStats]] = await pool.query(`
+      SELECT
+        COUNT(*) AS today_sales_count,
+        COALESCE(SUM(grand_total), 0) AS today_sales_total
+      FROM sales
+      WHERE DATE(transaction_date) = CURDATE() AND status = 'completed'
+    `);
+
     const [lowStockProducts] = await pool.query(`
       SELECT p.id, p.code, p.name, p.stock, p.min_stock_alert,
              c.name AS category_name, u.name AS base_unit_name,
@@ -62,6 +70,8 @@ const getSummary = async (req, res) => {
         totalSuppliers: Number(supplierStats.total_suppliers || 0),
         monthlyPurchasesCount: Number(purchaseMonthStats.monthly_purchases_count || 0),
         monthlyPurchasesTotal: Number(purchaseMonthStats.monthly_purchases_total || 0),
+        todaySalesCount: Number(todaySalesStats.today_sales_count || 0),
+        todaySalesTotal: Number(todaySalesStats.today_sales_total || 0),
         lowStockProducts,
         recentPurchases,
       },
